@@ -12,4 +12,4 @@
 
 #### Design Docs
 - Query Execution
- * [HyperLogLog](HyperLogLog)
+ - [HyperLogLog](HyperLogLog)
