@@ -11,3 +11,5 @@
 - [REST API](REST-API)
 
 #### Design Docs
+- Query Execution
+ * [HyperLogLog](HyperLogLog)
