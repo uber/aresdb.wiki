@@ -1,15 +1,15 @@
 [Home](Home)
 
-#### AresDB Documentation
+# AresDB Documentation
 - [How to use Ares](How-To-Use-Ares)
 - [Client API](Ares-Client-API)
 - [AQL](Ares-Query-Language)
 - [Swagger](Swagger)
 
-#### Ares Administration
+# Ares Administration
 - [Ares Ops](Quick-Start-Guide)
 - [REST API](REST-API)
 
-#### Design Docs
+# Design Docs
 ## Query Execution
  - [HyperLogLog](HyperLogLog)
