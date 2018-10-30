@@ -4,8 +4,10 @@
 - [How to use Ares](How-To-Use-Ares)
 - [Client API](Ares-Client-API)
 - [AQL](Ares-Query-Language)
-- [Swagger] (Swagger)
+- [Swagger](Swagger)
 
 #### Ares Administration
 - [Ares Ops](Quick-Start-Guide)
 - [REST API](REST-API)
+
+#### Design Docs
