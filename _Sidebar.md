@@ -13,5 +13,6 @@
 # Design Docs
 - [Architecture](Architecture)
 - [Redo logs](Redo-Logs)
+
 ## Query Execution
  - [HyperLogLog](HyperLogLog)
