@@ -11,5 +11,7 @@
 - [REST API](REST-API)
 
 # Design Docs
+- [Architecture](Architecture)
+- [Redo logs](Redo-Logs)
 ## Query Execution
  - [HyperLogLog](HyperLogLog)
