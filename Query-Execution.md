@@ -22,5 +22,5 @@ __Figure: Sort and reduce by key on dimension (key) and measure (value) vector__
 ##Advanced Query Features
 AresDB also supports the following advanced query features:
 * Join: currently AresDB supports hash join from fact table to dimension table
-* Hyperloglog Cardinality Estimation
+* [Hyperloglog](HyperLogLog) Cardinality Estimation
 * Geo Intersect: currently AresDB supports only intersect operations between GeoPoint and GeoShape
