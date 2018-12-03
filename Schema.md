@@ -1,6 +1,6 @@
 ## Overview
 An AresDB instance organizes data as **tables**. This is similar to most relational databases with the following differences:
- - There is no database namespace, tables are managed directly by gForceDB instance.
+ - There is no database namespace, tables are managed directly by AresDB instance.
  - Tables are explicitly defined as either **fact tables** or **dimension tables**.
  - Each table must have a primary key (over 1+ columns). The primary key is implemented as an unsorted index.
 
@@ -27,13 +27,13 @@ Primary key of a fact table is also periodically archived to disk and purged fro
 For dimension tables, a **snapshot threshold** can be specified as the number of upserts to accumulate before snapshot is triggered.
 
 ==Schema Storage And Integration==
-gForceDB schema can be stored internally as a file per table with the data files. The purpose of this storage is to serve as meta data for the records stored, therefore it makes sense to store it together with the data. Schema integration is a little out of scope for the core gForceDB project, but it worths discussing the surrounding landscape for a better understanding of the bigger picture.
+AresDB schema can be stored internally as a file per table with the data files. The purpose of this storage is to serve as meta data for the records stored, therefore it makes sense to store it together with the data. Schema integration is a little out of scope for the core AresDB project, but it worths discussing the surrounding landscape for a better understanding of the bigger picture.
 
-First, AQL validation (initial schema validation, bad query prevention), TSQ (time series query) transformation and caching should be handled by Pythia outside the scope of gForceDB. Queries received by gForceDB should be TSQ-compatible and validated against cached and bad queries. Additional schema validation is always needed since there could be schema discrepancy.
+First, AQL validation (initial schema validation, bad query prevention), TSQ (time series query) transformation and caching should be handled by Pythia outside the scope of AresDB. Queries received by AresDB should be TSQ-compatible and validated against cached and bad queries. Additional schema validation is always needed since there could be schema discrepancy.
 
-An external schema self-serving service allows users to create and modify gForceDB tables, as well as to setup streaming/backfill ingestions against the schema. The schema is stored externally as the desired state. It can be pushed/pulled to ingestion, Pythia and gForceDB separately. Upon receiving a new version of the schema, gForceDB needs to **diff** it against its internal copy, making corresponding data changes (e.g., deleting a column), and updates its internal copy to the new one. This procedure can fail when incompatible changes are requested (e.g., deleting a primary key column).
+An external schema self-serving service allows users to create and modify AresDB tables, as well as to setup streaming/backfill ingestions against the schema. The schema is stored externally as the desired state. It can be pushed/pulled to ingestion, Pythia and AresDB separately. Upon receiving a new version of the schema, AresDB needs to **diff** it against its internal copy, making corresponding data changes (e.g., deleting a column), and updates its internal copy to the new one. This procedure can fail when incompatible changes are requested (e.g., deleting a primary key column).
 
-==Schema APIs==
+## Schema APIs
 
 
 | **Path** | **GET** | **POST** | **PUT** | **DELETE**  |
@@ -42,9 +42,3 @@ An external schema self-serving service allows users to create and modify gForce
 | /schema/tables/{table}/columns | - | AddColumn | - | - |
 | /schema/tables/{table}/columns/{column}| - | - | UpdateColumn | DeleteColumn  |
 | /schema/tables/{table}/columns/{column}/enum-cases| ListEnumCases | AddEnumCase | - | - |
-
-==Notes==
-[[ https://zookeeper.apache.org/doc/r3.2.1/zookeeperProgrammers.html | ZooKeeper programmer's guide ]]
-[[ https://zookeeper.apache.org/doc/r3.2.1/recipes.html#sc_recipes_Queues | ZooKeeper examples on locks, master election etc ]]
-[[ https://groups.google.com/forum/#!topic/golang-nuts/sZAQ7eoT8zI | Invoking Go functions from C threads (ZK watcher client integration) ]]
-RocksDB for metastore?
