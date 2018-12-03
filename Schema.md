@@ -26,7 +26,7 @@ Primary key of a fact table is also periodically archived to disk and purged fro
 ## Dimension Tables
 For dimension tables, a **snapshot threshold** can be specified as the number of upserts to accumulate before snapshot is triggered.
 
-==Schema Storage And Integration==
+## Schema Storage And Integration
 AresDB schema can be stored internally as a file per table with the data files. The purpose of this storage is to serve as meta data for the records stored, therefore it makes sense to store it together with the data. Schema integration is a little out of scope for the core AresDB project, but it worths discussing the surrounding landscape for a better understanding of the bigger picture.
 
 First, AQL validation (initial schema validation, bad query prevention), TSQ (time series query) transformation and caching should be handled by Pythia outside the scope of AresDB. Queries received by AresDB should be TSQ-compatible and validated against cached and bad queries. Additional schema validation is always needed since there could be schema discrepancy.
@@ -35,8 +35,8 @@ An external schema self-serving service allows users to create and modify AresDB
 
 ## Schema APIs
 
-
 | **Path** | **GET** | **POST** | **PUT** | **DELETE**  |
+| -------- | ------- | -------- | ------- | ----------- |
 | /schema/tables | ListTables | AddTable | - | -  |
 | /schema/tables/{table} | GetTable | - | UpdateTable | DeleteTable  |
 | /schema/tables/{table}/columns | - | AddColumn | - | - |
