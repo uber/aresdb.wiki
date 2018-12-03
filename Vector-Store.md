@@ -83,15 +83,17 @@ The **size** of the archive batch is still 3 (records), while the (compressed) *
 ## Vector Party
 ### Mode
 A vector party represents the (compressed) data of a column in an archive batch. It can be in one of the following modes:
+
 | Mode | Value Vector Presence | Null Vector Presence | Count Vector Presence | Meaning |
 | ---- | ---- | ---- | ---- | ---- |
-| 0 | no | no | no | all values are [[ https://code.uberinternal.com/w/projects/database/ares/schema/#default-value | default values ]] |
+| 0 | no | no | no | all values are [default values](Schema) |
 | 1 | yes | no | no | all values are present and not null, no run-length compression |
 | 2 | yes | yes | no | no run-length compression |
 | 3 | yes | yes | yes | run-length compressed |
 
 ### Disk Format
 A vector party is stored as a file on disk in the following format (using little endian):
+
 | Section | Field | Bytes | Starting Offset |
 | -------- | ---- | ---- | ---- |
 | header | magic number 0xFADEFACE | 4 | 0 |
@@ -104,7 +106,7 @@ A vector party is stored as a file on disk in the following format (using little
 | data | null vector | nb = bytes(null vector) for mode 2+ | 24 + vb |
 | data | count vector | bytes(count vector) for mode 3 | 24 + vb + nb  |
 
-* Please see [{https://code.uberinternal.com/w/projects/database/ares/redo_logs/ | [ serialization format ]] column_data_type for details
+* Please see [ serialization format ](Redo-Logs)column_data_type for details
 * For all value vectors we do 64 bytes (512 bits) padding (per Apache Arrow recommendation)
 
 The vector party file can be placed as {root_path}/data/{table_name}_{shard_id}/archive_batches/{batch_id}_{batch_version}/{column}.data
@@ -128,11 +130,3 @@ The value/null/count vector can be nil correspondingly.
 Archiving can happen more than once a day, this would require us to **merge** newly archived records onto existing vector party. This can be achieved by loading existing vector party files into memory, creating an archive batch and compressed vector parties out of the newly archived records, and recursive merge the two sources along the sort order defined as part of the schema. The vector party file on disk is then replaced with the new merged copy.
 
 At query time, it is possible that only a subset of a vector party is transferred to GPU memory. For instance, when the query has a filter of `city_id = 1` and when the archive batch is first sorted by city_id, only the corresponding range on the value/null/count vectors is transferred to GPU memory.
-
-## Notes
- - Do not use interface{} to read from/write to the vector in memory for performance reasons.
- - Do not use map to organize vector parties in the vector store in memory for performance reasons, always use slices.
- - Mutex can be fairly expensive during recovery, consider running single threaded without locking.
- - [[ https://arrow.apache.org/docs/memory_layout.html | Arrow data format spec ]]
- - [[ https://docs.google.com/spreadsheets/d/1QI3s1_4wgP3Cy-IGoKFCx9BcN23FzIfZGRSNC8I-1Sk/edit#gid=0 | MemStore multi-role race model ]]
- - We do not store valid value count anymore, instead during prune stage of archiving we will iterate the null vector to check whether it's all valid values. We did some benchmarks, for a 20M size null vector (2.5M bytes), it takes 1.1 ms to check whether it's all 1s.
