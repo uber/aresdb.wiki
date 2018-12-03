@@ -1,8 +1,8 @@
 ## The Basics
 AresDB partitions data records into **batches**, with each record identified by a **batch ID** and its **record index** within the batch. The values of each column within a batch is stored as a columnar **vector**. Validity/nullness of the values in each **value vector** is stored as a separate **null vector**, with the validity of each value represented by one bit. Here's an example:
 
-|    |           |      |
-| -- | --------- | ---- |
+| []() | []()      | []() |
+| ---- | --------- | ---- |
 | SF | completed | 11.0 |
 | SF | cancelled | NULL |
 | LA | completed | 12.0 |
