@@ -39,8 +39,8 @@ Purge based on archiving process.
 
 ## Sample
 ```
-/var/gForceDb/data/myTable_0/redologs/1499971253.redolog
-/var/gForceDb/data/myTable_1/redologs/1499970221.redolog
+/var/AresDB/data/myTable_0/redologs/1499971253.redolog
+/var/AresDB/data/myTable_1/redologs/1499970221.redolog
 ```
 
 # Snapshot
@@ -69,8 +69,8 @@ Purge based on individual table.
 
 ## Sample
 ```
-/var/gForceDb/data/myTable_0/snapshots/1499970253.snapshot
-/var/gForceDb/data/myTable_1/snapshots/1499970221.snapshot
+/var/AresDB/data/myTable_0/snapshots/1499970253.snapshot
+/var/AresDB/data/myTable_1/snapshots/1499970221.snapshot
 ```
 
 # [Archive Batches](Data-Archiving)
@@ -89,20 +89,20 @@ NOTE: **batch_version** is the cutoff seconds in unix time.
 
 ## Sample
 ```
-/var/gForceDb/data/myTable_0/archive_batches/2017-07-19_1499971253/column1.data
-/var/gForceDb/data/myTable_0/archive_batches/2017-07-19_1499971253/column2.data
+/var/AresDB/data/myTable_0/archive_batches/2017-07-19_1499971253/column1.data
+/var/AresDB/data/myTable_0/archive_batches/2017-07-19_1499971253/column2.data
 ```
 ```
-/var/gForceDb/data/myTable_0/archive_batches/2017-07-19_1499971877/column1.data
-/var/gForceDb/data/myTable_0/archive_batches/2017-07-19_1499971877/column2.data
+/var/AresDB/data/myTable_0/archive_batches/2017-07-19_1499971877/column1.data
+/var/AresDB/data/myTable_0/archive_batches/2017-07-19_1499971877/column2.data
 ```
 ```
-/var/gForceDb/data/myTable_1/archive_batches/2017-07-20_1499971877/column1.data
-/var/gForceDb/data/myTable_1/archive_batches/2017-07-20_1499971877/column2.data
+/var/AresDB/data/myTable_1/archive_batches/2017-07-20_1499971877/column1.data
+/var/AresDB/data/myTable_1/archive_batches/2017-07-20_1499971877/column2.data
 ```
 ```
-/var/gForceDb/data/myTable_1/archive_batches/2017-07-20_1499974877/column1.data
-/var/gForceDb/data/myTable_1/archive_batches/2017-07-20_1499974877/column2.data
+/var/AresDB/data/myTable_1/archive_batches/2017-07-20_1499974877/column1.data
+/var/AresDB/data/myTable_1/archive_batches/2017-07-20_1499974877/column2.data
 ```
 
 

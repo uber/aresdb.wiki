@@ -1,5 +1,5 @@
 # Overview
-Redo logs are used by gForceDB to recover after a server shutdown. They are implemented at table level instead of at database level after the following considerations.
+Redo logs are used by AresDB to recover after a server shutdown. They are implemented at table level instead of at database level after the following considerations.
 
 * Transactional support is no higher than row level, requiring no cross-table mutation atomicity.
 * Each table (fact or dimension) has its own archiving/snapshot schedule, requiring redo log purging at different delay.
@@ -80,7 +80,7 @@ The type enum values and their widths:
 **column_mode** consists of three parts:
    - The lowest 3 bit is used for data encoding, it  can be one of the following values;  (0x0007)
        - 0 means all values are null and the null vector for the column is omitted.
-       - 1 means all values are valid and the null vector for the column is omitted. 
+       - 1 means all values are valid and the null vector for the column is omitted.
        - 2 means the null vector is present and there may be values of null in the column.
    - The middle 3 bit will be used for update operation, now it support following operators (>>3 & 0x0007)
        - 0 (default) will overwrite existing value if new value is NOT null, otherwise just skip

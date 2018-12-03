@@ -1,6 +1,7 @@
 ## The Basics
-gForceDB partitions data records into **batches**, with each record identified by a **batch ID** and its **record index** within the batch. The values of each column within a batch is stored as a columnar **vector**. Validity/nullness of the values in each **value vector** is stored as a separate **null vector**, with the validity of each value represented by one bit. Here's an example:
+AresDB partitions data records into **batches**, with each record identified by a **batch ID** and its **record index** within the batch. The values of each column within a batch is stored as a columnar **vector**. Validity/nullness of the values in each **value vector** is stored as a separate **null vector**, with the validity of each value represented by one bit. Here's an example:
 
+|    |           |      |
 | SF | completed | 11.0 |
 | SF | cancelled | NULL |
 | LA | completed | 12.0 |
@@ -25,7 +26,7 @@ value vector:
 | 0.0 |
 | 12.0 |
 
-null vector (validity): 
+null vector (validity):
 |1|
 |0|
 |1|
@@ -72,7 +73,7 @@ The **size** of the archive batch is still 3 (records), while the (compressed) *
 
 ## Vector Party
 ### Mode
-A vector party represents the (compressed) data of a column in an archive batch. It can be in one of the following modes: 
+A vector party represents the (compressed) data of a column in an archive batch. It can be in one of the following modes:
 | Mode | Value Vector Presence | Null Vector Presence | Count Vector Presence | Meaning |
 | ---- | ---- | ---- | ---- | ---- |
 | 0 | no | no | no | all values are [[ https://code.uberinternal.com/w/projects/database/ares/schema/#default-value | default values ]] |
@@ -117,7 +118,7 @@ The value/null/count vector can be nil correspondingly.
 
 Archiving can happen more than once a day, this would require us to **merge** newly archived records onto existing vector party. This can be achieved by loading existing vector party files into memory, creating an archive batch and compressed vector parties out of the newly archived records, and recursive merge the two sources along the sort order defined as part of the schema. The vector party file on disk is then replaced with the new merged copy.
 
-At query time, it is possible that only a subset of a vector party is transferred to GPU memory. For instance, when the query has a filter of `city_id = 1` and when the archive batch is first sorted by city_id, only the corresponding range on the value/null/count vectors is transferred to GPU memory. 
+At query time, it is possible that only a subset of a vector party is transferred to GPU memory. For instance, when the query has a filter of `city_id = 1` and when the archive batch is first sorted by city_id, only the corresponding range on the value/null/count vectors is transferred to GPU memory.
 
 ## Notes
  - Do not use interface{} to read from/write to the vector in memory for performance reasons.
@@ -126,4 +127,3 @@ At query time, it is possible that only a subset of a vector party is transferre
  - [[ https://arrow.apache.org/docs/memory_layout.html | Arrow data format spec ]]
  - [[ https://docs.google.com/spreadsheets/d/1QI3s1_4wgP3Cy-IGoKFCx9BcN23FzIfZGRSNC8I-1Sk/edit#gid=0 | MemStore multi-role race model ]]
  - We do not store valid value count anymore, instead during prune stage of archiving we will iterate the null vector to check whether it's all valid values. We did some benchmarks, for a 20M size null vector (2.5M bytes), it takes 1.1 ms to check whether it's all 1s.
-
