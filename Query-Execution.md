@@ -22,7 +22,7 @@ At the root node, a kernel function is launched in the same manner as a non-root
 
 __Figure: Sort and reduce by key on dimension (key) and measure (value) vector__
 
-##Advanced Query Features
+## Advanced Query Features
 
 AresDB also supports the following advanced query features:
 * Join: currently AresDB supports hash join from fact table to dimension table
