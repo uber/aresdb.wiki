@@ -28,6 +28,7 @@ Here's an example of an archive batch before compression and merging (with a sor
 After sorting, run-length encoding is applied to each sorted column **recursively**. Here are the results generated from the above example:
 
  - city_id
+
 | value | null | count | accumulative_count |
 | ---- | ---- | ---- | ---- |
 | 1 | 0 | 3 | 3 |
@@ -35,6 +36,7 @@ After sorting, run-length encoding is applied to each sorted column **recursivel
 | 18 | 0 | 2 | 7 |
 
  - status
+
 | value | null | count | accumulative_count |
 | ---- | ---- | ---- | ---- |
 | 0 | 0 | 2 | 2 |
@@ -43,6 +45,7 @@ After sorting, run-length encoding is applied to each sorted column **recursivel
 | 0 | 0 | 2 | 7 |
 
  - fx_rate
+
 | value | null | count | accumulative_count |
 | ---- | ---- | ---- | ---- |
 | 1.0 | 0 | 2 | 2 |
