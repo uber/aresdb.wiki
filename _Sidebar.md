@@ -24,4 +24,5 @@
 - [Schema](Schema)
 - [Vector Store](Vector-Store)
 - [Query Execution](Query-Execution)
-  - [HyperLogLog](HyperLogLog)
+  - [Dimension Vector Format](Dimension-Vector)
+  - [HyperLogLog Support](HyperLogLog)
