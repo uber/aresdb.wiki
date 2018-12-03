@@ -8,7 +8,7 @@
  - [Time Bucketizer](Time-Bucketizer)
 - [Swagger](Swagger)
 
-# Ares Administration
+# Administration
 - [Ares Ops](Quick-Start-Guide)
 - [REST API](REST-API)
 
@@ -21,9 +21,7 @@
 - [Data Snapshot](Data-Snapshot)
 - [Data Backfill](Data-Backfill)
 - [Data Ingestion](Data-Ingestion)
-- [Query Execution](Query-Execution)
 - [Schema](Schema)
 - [Vector Store](Vector-Store)
-
-## Query Execution
- - [HyperLogLog](HyperLogLog)
+- [Query Execution](Query-Execution)
+  - [HyperLogLog](HyperLogLog)
