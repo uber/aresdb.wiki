@@ -17,9 +17,13 @@ At the root node, a kernel function is launched in the same manner as a non-root
 * Write measure output to the measure vector
 
 [Sorting](https://thrust.github.io/doc/group__sorting.html) and [Reduction](https://thrust.github.io/doc/group__reductions.html) are then executed after expression evaluation to conduct final aggregation. In both sorting and reduction operations, we use the values of dimension vector as key of sorting and reduction, and the values of measure vector as the values to aggregate on. In this way, rows with same dimension values will be grouped together and aggregated. Figure 12 depicted the sorting and reduction process below:
+
 [[images/sort_reduce.png]]
+
 __Figure: Sort and reduce by key on dimension (key) and measure (value) vector__
+
 ##Advanced Query Features
+
 AresDB also supports the following advanced query features:
 * Join: currently AresDB supports hash join from fact table to dimension table
 * [Hyperloglog](HyperLogLog) Cardinality Estimation
