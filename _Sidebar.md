@@ -17,7 +17,6 @@
 - [Redo logs](Redo-Logs)
 - [Data layout on disk](Data-Layout-On-Disk)
 - [Data Archiving](Data-Archiving)
-- [Data Backfill](Data-Backfill)
 - [Data Snapshot](Data-Snapshot)
 - [Data Backfill](Data-Backfill)
 - [Data Ingestion](Data-Ingestion)
