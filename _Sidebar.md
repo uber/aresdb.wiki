@@ -15,6 +15,15 @@
 # Design Docs
 - [Architecture](Architecture)
 - [Redo logs](Redo-Logs)
+- [Data layout on disk](Data-Layout-On-Disk)
+- [Data Archiving](Data-Archiving)
+- [Data Backfill](Data-Backfill)
+- [Data Snapshot](Data-Snapshot)
+- [Data Backfill](Data-Backfill)
+- [Data Ingestion](Data-Ingestion)
+- [Query Execution](Query-Execution)
+- [Schema](Schema)
+- [Vector Store](Vector-Store)
 
 ## Query Execution
  - [HyperLogLog](HyperLogLog)
