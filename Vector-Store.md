@@ -12,22 +12,30 @@ AresDB partitions data records into **batches**, with each record identified by 
 The table is partitioned into two batches of records:
 
 `batch 0`:
+| []() | []()      | []() |
+| ---- | --------- | ---- |
 |`record 0`| SF | completed | 11.0 |
 |`record 1`| SF | cancelled | NULL |
 |`record 2`| LA | completed | 12.0 |
 
 `batch 1`:
+| []() | []()      | []() |
+| ---- | --------- | ---- |
 |`record 0`| NY | completed | 15.0 |
 |`record 1`| OC | completed | 16.0 |
 
 Each batch is then represented by value vectors and null vectors. Here's an example for batch 0, fare column:
 
 value vector:
+| []() |
+| ---- |
 | 11.0 |
 | 0.0 |
 | 12.0 |
 
 null vector (validity):
+| []() |
+| ---- |
 |1|
 |0|
 |1|
