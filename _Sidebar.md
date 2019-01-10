@@ -26,3 +26,4 @@
   - [Dimension Vector Format](Dimension-Vector)
   - [HyperLogLog Support](HyperLogLog)
   - [Geo Intersect Support](Geo-Intersection)
+  - [Join Support](Join)
