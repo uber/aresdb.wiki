@@ -25,3 +25,4 @@
 - [Query Execution](Query-Execution)
   - [Dimension Vector Format](Dimension-Vector)
   - [HyperLogLog Support](HyperLogLog)
+  - [Geo Intersect Support](Geo-Intersection)
