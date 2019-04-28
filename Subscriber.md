@@ -11,4 +11,5 @@ In AresDB single node mode, subscriber periodically fetches job assignments from
 
 In AresDB distributed mode, subscriber periodically fetches job assignments and enum dictionary from controller, consumes messages from Kafka, transforms messages to AresDB upsert batch format, partitions upsert batches based on table primary keys, finally publishes batches to its specified partitionID in Kafka. On AresDB cluster side, each server consumes upsert batches for the assigned shards. 
 
+
   
