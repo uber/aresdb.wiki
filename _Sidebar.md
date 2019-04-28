@@ -21,6 +21,7 @@
 - [Data Backfill](Data-Backfill)
 - [Data Ingestion](Data-Ingestion)
 - [Schema](Schema)
+- [Subscriber](Subscriber)
 - [Vector Store](Vector-Store)
 - [Query Execution](Query-Execution)
   - [Dimension Vector Format](Dimension-Vector)
