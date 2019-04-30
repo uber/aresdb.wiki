@@ -50,20 +50,20 @@ ares:
  # A list of aresDB hosts. Each cluster includes master node address
  hosts:
    dev-ares01:
-     address: "gfdba01-sjc1:9374"
+     address: "localhost:9998"
      timeout: 5
    dev-ares02:
-     address: "gfdba02-sjc1:9374"
+     address: "localhost:9999"
      timeout: 5
 
 # A list of jobs which are defined in config/jobs
 jobs:
  # A list of namespaces. Each namespace includes a list of jobs.
  namespaces:
-   job-test:
-     - dispatch_driver_rejected
-   driver:
-     - driver_signups
+   job-test1:
+     - test1
+   job-test2:
+     - test2
 ```
 
 Internally aresDB subscriber uses a map to maintain the relationship between sink(aresDB server or kafka) and jobs. For example.
