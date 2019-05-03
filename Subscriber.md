@@ -1,15 +1,15 @@
 # Overview
-AresDB subscriber consumes messages from Kafka; transforms data based on configuration; upserts batch to sink (AresDB server or Kafka). It is designed as message lossless and supports AresDB single node mode and distributed mode.
+AresDB subscriber is the core ingestion component that connects external data stream with AresDB. It consumes messages from Kafka, transforms data based on user-defined rules and inserts data into AresDB data nodes. supports both single node mode and distributed mode. The differences are highlighted below.
 
 ## AresDB Single Node Mode
 [[images/subscriber-single-mode.png]]
 
-In AresDB single node mode, the subscriber first registers itself in etcd as a lease node; then periodically fetches job assignments from the controller, consumes messages from Kafka, transforms and batches messages; finally directly sends a batch of rows to one AresDB server.
+In AresDB’s single node mode, the subscriber first registers itself in etcd as a lease node; then periodically fetches job assignments from the controller, consumes messages from Kafka, transforms and batches messages; finally directly sends a batch of rows to one AresDB server.
 
 ## AresDB Distributed Mode
 [[images/subscriber-dist-mode.png]]
 
-In AresDB distributed mode, the subscriber first registers itself in etcd as a lease node; then periodically fetches job assignments and enum dictionary from the controller, consumes messages from Kafka, transforms messages to AresDB upsert batch format, partitions upsert batches based on table primary keys; finally publishes batches to its specified partitionID in Kafka. On AresDB cluster side, each server consumes upsert batches for the assigned shards. 
+In AresDB’s distributed mode, the subscriber first registers itself in etcd as a lease node; then periodically fetches job assignments and enum dictionary from the controller, consumes messages from Kafka, transforms messages to AresDB upsert batch format, partitions upsert batches based on table primary keys; finally publishes batches to its specified partitionID in Kafka. On AresDB cluster side, each server consumes upsert batches for the assigned shards. 
 
 # Design
 
@@ -38,16 +38,16 @@ AresDB subscriber periodically checks AresDB controller. If there is a job confi
 
 An AresDB subscriber uses the namespace concept to achieve scalability. It can support local static configuration or dynamic configuration from AresDB Controller.
 
-In a static configuration file, a namespace is applied on an aresDB cluster level and job level. An aresDB cluster namespace defines a set of aresDB hosts; a job namespace defines a set of job names. One aresDB subscriber is an instance which loads a pair of aresDB namespace and job namespace configuration.  For example:
+In a static configuration file, a namespace is applied on an AresDB cluster level and job level. An AresDB cluster namespace defines a set of AresDB hosts; a job namespace defines a set of job names. One AresDB subscriber is an instance which loads a pair of AresDB namespace and job namespace configuration.  For example:
 
 ```
 ares:
- # A list of namespaces. Each namespace includes a list of aresDB clusters
+ # A list of namespaces. Each namespace includes a list of AresDB clusters
  namespaces:
    dev01:
      - dev-ares01
      - dev-ares02
- # A list of aresDB hosts. Each cluster includes master node address
+ # A list of AresDB hosts. Each cluster includes master node address
  hosts:
    dev-ares01:
      address: "localhost:9998"
@@ -66,7 +66,7 @@ jobs:
      - test2
 ```
 
-Internally aresDB subscriber uses a map to maintain the relationship between sink(aresDB server or Kafka) and jobs. For example.
+Internally AresDB subscriber uses a map to maintain the relationship between sink(AresDB server or Kafka) and jobs. For example.
 
 [[images/subscriber-jobConfigs.png]]
 
@@ -74,6 +74,6 @@ Internally aresDB subscriber uses a map to maintain the relationship between sin
 
 AresDB subscriber is not only able to maximize parallelism, but also to guarantee message lossless. Internally, one job has one or more drivers; one driver has one or more processors; one processor has one or more threads to handle batch upserts. The job commits Kafka offset once a batch upsert succeeds. 
 
-A processor maintains one taskQueue and one batch queue. It has one consumer to consume&decode messages from Kafka and put messages into taskQueue; one batch worker fetches messages from taskQueue, creates batches and save to batch queue;  one DB worker fetches batches from batch queue, parses/transforms a batch, creates upsert batches, starts one or more threads to save messages into aresDB, finally commits Kafka offset for this batch. 
+A processor maintains one taskQueue and one batch queue. It has one consumer to consume&decode messages from Kafka and put messages into taskQueue; one batch worker fetches messages from taskQueue, creates batches and save to batch queue;  one DB worker fetches batches from batch queue, parses/transforms a batch, creates upsert batches, starts one or more threads to save messages into AresDB, finally commits Kafka offset for this batch. 
 
 [[images/subscriber-flow.png]]
