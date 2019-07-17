@@ -23,7 +23,7 @@ Hyperloglog query results are serialized in the following format:
 -----------query result 0-------------------
  <header> 
  [uint32] query result 0 size [uint8] error or result [3 bytes padding]
- [uint8] num_enum_columns [uint8] bytes per dim ... [padding for 8 bytes]
+ [uint8] num_enum_columns [uint8] num dims per width ... [padding for 8 bytes]
  [uint32] result_size [uint32] raw_dim_values_vector_length
  [uint8] dim_index_0... [uint8] dim_index_n [padding for 8 bytes]
  [uint32] data_type_0...[uint32] data_type_n [padding for 8 bytes]
