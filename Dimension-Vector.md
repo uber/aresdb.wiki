@@ -1,6 +1,6 @@
 this documentation describes the format of dimension
 
-# V(1)
+# V1
 ## Dimension Vector
 
 1. Dimension vector is to hold all dimension values and their validities before sort and reduction phase.
